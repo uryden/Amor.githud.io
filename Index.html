@@ -4,470 +4,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Página GitHub</title>
+    <title>Calculadora de Circuitos Electrónicos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-color: #c9d1d9;
+            --text-header: #f0f6fc;
+            --accent-color: #58a6ff;
+            --success-color: #238636;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: #0d1117;
-            color: #c9d1d9;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
+            padding: 20px;
         }
-        
+
         .container {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 0 20px;
         }
-        
-        /* Header y Navegación */
+
         header {
-            background-color: #161b22;
-            padding: 20px 0;
-            border-bottom: 1px solid #30363d;
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo i {
-            color: #58a6ff;
-            font-size: 28px;
-        }
-        
-        .logo h1 {
-            font-size: 24px;
-            color: #f0f6fc;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-        
-        nav a {
-            color: #c9d1d9;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav a:hover {
-            color: #58a6ff;
-        }
-        
-        /* Sección principal */
-        .hero {
-            padding: 80px 0;
             text-align: center;
-            border-bottom: 1px solid #30363d;
+            margin-bottom: 40px;
         }
-        
-        .profile-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #30363d;
-            margin-bottom: 25px;
+
+        header h1 {
+            color: var(--text-header);
+            margin-bottom: 10px;
         }
-        
-        .hero h2 {
-            font-size: 36px;
-            margin-bottom: 15px;
-            color: #f0f6fc;
-        }
-        
-        .hero p {
-            font-size: 20px;
+
+        header p {
             color: #8b949e;
-            max-width: 700px;
-            margin: 0 auto 25px;
         }
-        
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-        
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            background-color: #21262d;
-            border-radius: 50%;
-            color: #c9d1d9;
-            font-size: 22px;
-            transition: all 0.3s;
-        }
-        
-        .social-links a:hover {
-            background-color: #58a6ff;
-            color: #0d1117;
-            transform: translateY(-5px);
-        }
-        
-        /* Sección de proyectos */
-        .projects {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            font-size: 32px;
-            text-align: center;
-            margin-bottom: 50px;
-            color: #f0f6fc;
-        }
-        
-        .projects-grid {
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
-        
-        .project-card {
-            background-color: #161b22;
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 25px;
-            border: 1px solid #30363d;
-            transition: transform 0.3s, border-color 0.3s;
+            padding: 20px;
+            transition: transform 0.2s;
         }
-        
-        .project-card:hover {
-            transform: translateY(-10px);
-            border-color: #58a6ff;
+
+        .card:hover {
+            border-color: var(--accent-color);
         }
-        
-        .project-card h3 {
-            font-size: 22px;
+
+        .card h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
             margin-bottom: 15px;
-            color: #58a6ff;
         }
-        
-        .project-card p {
-            color: #8b949e;
-            margin-bottom: 20px;
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
         }
-        
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .tech {
-            background-color: #21262d;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            color: #c9d1d9;
-        }
-        
-        .project-links {
-            display: flex;
-            gap: 15px;
-        }
-        
-        .project-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background-color: #21262d;
-            color: #c9d1d9;
-            text-decoration: none;
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
             border-radius: 6px;
-            transition: background-color 0.3s;
+            color: white;
+            outline: none;
         }
-        
-        .project-links a:hover {
-            background-color: #30363d;
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
         }
-        
-        /* Sección de habilidades */
-        .skills {
-            padding: 80px 0;
-            background-color: #161b22;
-            border-top: 1px solid #30363d;
-            border-bottom: 1px solid #30363d;
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+            margin-top: 10px;
         }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 30px;
+
+        button:hover {
+            opacity: 0.9;
         }
-        
-        .skill-category h3 {
-            font-size: 22px;
-            margin-bottom: 20px;
-            color: #f0f6fc;
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(88, 166, 255, 0.1);
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+            display: none;
         }
-        
-        .skill-list {
-            list-style: none;
+
+        .result p {
+            font-weight: bold;
+            color: var(--text-header);
         }
-        
-        .skill-list li {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .skill-list i {
-            color: #58a6ff;
-        }
-        
-        /* Footer */
-        footer {
-            padding: 40px 0;
-            text-align: center;
-        }
-        
-        .contact-info {
-            margin-bottom: 30px;
-        }
-        
-        .contact-info h3 {
-            font-size: 22px;
-            margin-bottom: 20px;
-            color: #f0f6fc;
-        }
-        
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .contact-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #58a6ff;
-            text-decoration: none;
-        }
-        
-        .copyright {
+
+        .formula {
+            font-style: italic;
             color: #8b949e;
-            font-size: 14px;
-            border-top: 1px solid #30363d;
-            padding-top: 20px;
+            font-size: 0.8rem;
+            margin-top: 5px;
         }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            nav ul {
-                gap: 15px;
-            }
-            
-            .hero h2 {
-                font-size: 28px;
-            }
-            
-            .hero p {
-                font-size: 18px;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #8b949e;
+            font-size: 0.8rem;
+        }
+
+        /* Resistor specific styles */
+        .resistor-list {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+        .resistor-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
         }
     </style>
 </head>
 <body>
-    <!-- Header y Navegación -->
-    <header>
-        <div class="container header-container">
-            <div class="logo">
-                <i class="fab fa-github"></i>
-                <h1>DevProfile</h1>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#home">Inicio</a></li>
-                    <li><a href="#projects">Proyectos</a></li>
-                    <li><a href="#skills">Habilidades</a></li>
-                    <li><a href="#contact">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Sección Principal -->
-    <section id="home" class="hero">
-        <div class="container">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Foto de perfil" class="profile-img">
-            <h2>Alex Rodríguez</h2>
-            <p>Desarrollador Full Stack con experiencia en JavaScript, React, Node.js y Python. Apasionado por crear soluciones innovadoras y código limpio.</p>
-            <div class="social-links">
-                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="mailto:alex@ejemplo.com"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-    </section>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-bolt"></i> Calculadora de Circuitos Electrónicos</h1>
+            <p>Leyes eléctricas, transformadores y componentes</p>
+        </header>
 
-    <!-- Sección de Proyectos -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Mis Proyectos</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>E-Commerce Platform</h3>
-                    <p>Plataforma de comercio electrónico completa con carrito de compras, autenticación de usuarios y sistema de pagos.</p>
-                    <div class="tech-stack">
-                        <span class="tech">React</span>
-                        <span class="tech">Node.js</span>
-                        <span class="tech">MongoDB</span>
-                        <span class="tech">Stripe</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#"><i class="fab fa-github"></i> Código</a>
-                        <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
+        <div class="grid">
+            <!-- Ley de Ohm -->
+            <div class="card">
+                <h2><i class="fas fa-wave-square"></i> Ley de Ohm</h2>
+                <div class="input-group">
+                    <label>Voltaje (V) - Voltios</label>
+                    <input type="number" id="ohm-v" placeholder="V = I * R">
                 </div>
-                
-                <div class="project-card">
-                    <h3>Task Manager App</h3>
-                    <p>Aplicación de gestión de tareas con arrastrar y soltar, categorías, etiquetas y recordatorios.</p>
-                    <div class="tech-stack">
-                        <span class="tech">Vue.js</span>
-                        <span class="tech">Express</span>
-                        <span class="tech">PostgreSQL</span>
-                        <span class="tech">Socket.io</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#"><i class="fab fa-github"></i> Código</a>
-                        <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
+                <div class="input-group">
+                    <label>Corriente (I) - Amperios</label>
+                    <input type="number" id="ohm-i" placeholder="I = V / R">
                 </div>
-                
-                <div class="project-card">
-                    <h3>Weather Dashboard</h3>
-                    <p>Panel de control del clima con pronósticos actuales, mapas interactivos y alertas meteorológicas.</p>
-                    <div class="tech-stack">
-                        <span class="tech">JavaScript</span>
-                        <span class="tech">Chart.js</span>
-                        <span class="tech">API REST</span>
-                        <span class="tech">CSS Grid</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#"><i class="fab fa-github"></i> Código</a>
-                        <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
+                <div class="input-group">
+                    <label>Resistencia (R) - Ohmios</label>
+                    <input type="number" id="ohm-r" placeholder="R = V / I">
                 </div>
+                <button onclick="calculateOhm()">Calcular</button>
+                <div id="ohm-result" class="result"></div>
             </div>
-        </div>
-    </section>
 
-    <!-- Sección de Habilidades -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Habilidades Técnicas</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Frontend</h3>
-                    <ul class="skill-list">
-                        <li><i class="fab fa-html5"></i> HTML5 & CSS3</li>
-                        <li><i class="fab fa-js"></i> JavaScript (ES6+)</li>
-                        <li><i class="fab fa-react"></i> React & Redux</li>
-                        <li><i class="fab fa-vuejs"></i> Vue.js</li>
-                        <li><i class="fab fa-sass"></i> SASS/SCSS</li>
-                    </ul>
+            <!-- Potencia Eléctrica -->
+            <div class="card">
+                <h2><i class="fas fa-plug"></i> Potencia</h2>
+                <div class="input-group">
+                    <label>Potencia (P) - Vatios</label>
+                    <input type="number" id="pow-p" placeholder="P = V * I">
                 </div>
-                
-                <div class="skill-category">
-                    <h3>Backend</h3>
-                    <ul class="skill-list">
-                        <li><i class="fab fa-node-js"></i> Node.js & Express</li>
-                        <li><i class="fab fa-python"></i> Python & Django</li>
-                        <li><i class="fas fa-database"></i> MongoDB & Mongoose</li>
-                        <li><i class="fas fa-server"></i> PostgreSQL & MySQL</li>
-                        <li><i class="fas fa-bolt"></i> REST APIs</li>
-                    </ul>
+                <div class="input-group">
+                    <label>Voltaje (V) - Voltios</label>
+                    <input type="number" id="pow-v" placeholder="V = P / I">
                 </div>
-                
-                <div class="skill-category">
-                    <h3>Herramientas</h3>
-                    <ul class="skill-list">
-                        <li><i class="fab fa-git-alt"></i> Git & GitHub</li>
-                        <li><i class="fab fa-docker"></i> Docker</li>
-                        <li><i class="fab fa-aws"></i> AWS</li>
-                        <li><i class="fas fa-terminal"></i> CLI & Bash</li>
-                        <li><i class="fas fa-tasks"></i> Agile/Scrum</li>
-                    </ul>
+                <div class="input-group">
+                    <label>Corriente (I) - Amperios</label>
+                    <input type="number" id="pow-i" placeholder="I = P / V">
                 </div>
+                <button onclick="calculatePower()">Calcular</button>
+                <div id="pow-result" class="result"></div>
             </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="contact-info">
-                <h3>Contacto</h3>
-                <div class="contact-links">
-                    <a href="mailto:alex@ejemplo.com"><i class="fas fa-envelope"></i> alex@ejemplo.com</a>
-                    <a href="https://github.com/alexrodriguez" target="_blank"><i class="fab fa-github"></i> github.com/alexrodriguez</a>
-                    <a href="https://linkedin.com/in/alexrodriguez" target="_blank"><i class="fab fa-linkedin"></i> linkedin.com/in/alexrodriguez</a>
+            <!-- Transformadores -->
+            <div class="card">
+                <h2><i class="fas fa-microchip"></i> Transformadores</h2>
+                <div class="input-group">
+                    <label>Voltaje Primario (Vp)</label>
+                    <input type="number" id="trans-vp" placeholder="Entrada">
                 </div>
+                <div class="input-group">
+                    <label>Voltaje Secundario (Vs)</label>
+                    <input type="number" id="trans-vs" placeholder="Salida">
+                </div>
+                <div class="input-group">
+                    <label>Vueltas Primario (Np)</label>
+                    <input type="number" id="trans-np" placeholder="N1">
+                </div>
+                <div class="input-group">
+                    <label>Vueltas Secundario (Ns)</label>
+                    <input type="number" id="trans-ns" placeholder="N2">
+                </div>
+                <button onclick="calculateTransformer()">Calcular Relación</button>
+                <div id="trans-result" class="result"></div>
             </div>
-            <div class="copyright">
-                <p>&copy; 2023 Alex Rodríguez. Todos los derechos reservados.</p>
-                <p>Esta página es un ejemplo de perfil para GitHub.</p>
+
+            <!-- Resistencias -->
+            <div class="card">
+                <h2><i class="fas fa-sliders-h"></i> Resistencias</h2>
+                <div id="resistor-inputs">
+                    <div class="input-group">
+                        <label>Valores (separados por coma)</label>
+                        <input type="text" id="res-values" placeholder="Ej: 10, 220, 1000">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="calculateResistors('series')">Serie</button>
+                    <button onclick="calculateResistors('parallel')">Paralelo</button>
+                </div>
+                <div id="res-result" class="result"></div>
             </div>
         </div>
-    </footer>
+
+        <footer>
+            <p>&copy; 2023 Calculadora Electrónica Profesional. Creado para propósitos educativos.</p>
+        </footer>
+    </div>
 
     <script>
-        // Suavizar el desplazamiento al hacer clic en los enlaces del menú
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                
-                window.scrollTo({
-                    top: targetSection.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // Actualizar año en el copyright
-        document.querySelector('.copyright p').innerHTML = `&copy; ${new Date().getFullYear()} Alex Rodríguez. Todos los derechos reservados.`;
+        function showResult(elementId, message, formula) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<p>${message}</p><div class="formula">${formula}</div>`;
+            el.style.display = 'block';
+        }
+
+        function calculateOhm() {
+            let v = parseFloat(document.getElementById('ohm-v').value);
+            let i = parseFloat(document.getElementById('ohm-i').value);
+            let r = parseFloat(document.getElementById('ohm-r').value);
+
+            if (!isNaN(i) && !isNaN(r)) {
+                v = i * r;
+                showResult('ohm-result', `Voltaje: ${v.toFixed(2)} V`, 'V = I × R');
+            } else if (!isNaN(v) && !isNaN(r)) {
+                i = v / r;
+                showResult('ohm-result', `Corriente: ${i.toFixed(4)} A`, 'I = V / R');
+            } else if (!isNaN(v) && !isNaN(i)) {
+                r = v / i;
+                showResult('ohm-result', `Resistencia: ${r.toFixed(2)} Ω`, 'R = V / I');
+            } else {
+                alert('Por favor ingresa al menos dos valores');
+            }
+        }
+
+        function calculatePower() {
+            let p = parseFloat(document.getElementById('pow-p').value);
+            let v = parseFloat(document.getElementById('pow-v').value);
+            let i = parseFloat(document.getElementById('pow-i').value);
+
+            if (!isNaN(v) && !isNaN(i)) {
+                p = v * i;
+                showResult('pow-result', `Potencia: ${p.toFixed(2)} W`, 'P = V × I');
+            } else if (!isNaN(p) && !isNaN(i)) {
+                v = p / i;
+                showResult('pow-result', `Voltaje: ${v.toFixed(2)} V`, 'V = P / I');
+            } else if (!isNaN(p) && !isNaN(v)) {
+                i = p / v;
+                showResult('pow-result', `Corriente: ${i.toFixed(4)} A`, 'I = P / V');
+            } else {
+                alert('Por favor ingresa al menos dos valores');
+            }
+        }
+
+        function calculateTransformer() {
+            let vp = parseFloat(document.getElementById('trans-vp').value);
+            let vs = parseFloat(document.getElementById('trans-vs').value);
+            let np = parseFloat(document.getElementById('trans-np').value);
+            let ns = parseFloat(document.getElementById('trans-ns').value);
+
+            if (!isNaN(vp) && !isNaN(vs) && !isNaN(np)) {
+                ns = (vs * np) / vp;
+                showResult('trans-result', `Vueltas Secundario (Ns): ${ns.toFixed(0)}`, 'Ns = (Vs × Np) / Vp');
+            } else if (!isNaN(vp) && !isNaN(vs) && !isNaN(ns)) {
+                np = (vp * ns) / vs;
+                showResult('trans-result', `Vueltas Primario (Np): ${np.toFixed(0)}`, 'Np = (Vp × Ns) / Vs');
+            } else if (!isNaN(vp) && !isNaN(np) && !isNaN(ns)) {
+                vs = (ns * vp) / np;
+                showResult('trans-result', `Voltaje Secundario (Vs): ${vs.toFixed(2)} V`, 'Vs = (Ns × Vp) / Np');
+            } else if (!isNaN(vs) && !isNaN(np) && !isNaN(ns)) {
+                vp = (np * vs) / ns;
+                showResult('trans-result', `Voltaje Primario (Vp): ${vp.toFixed(2)} V`, 'Vp = (Np × Vs) / Ns');
+            } else if (!isNaN(vp) && !isNaN(vs)) {
+                let ratio = vp / vs;
+                showResult('trans-result', `Relación de transformación: ${ratio.toFixed(2)}:1`, 'Ratio = Vp / Vs');
+            } else {
+                alert('Por favor ingresa al menos tres valores (o los dos voltajes para el ratio)');
+            }
+        }
+
+        function calculateResistors(type) {
+            const input = document.getElementById('res-values').value;
+            const values = input.split(',').map(v => parseFloat(v.trim())).filter(v => !isNaN(v));
+
+            if (values.length < 1) {
+                alert('Ingresa valores válidos');
+                return;
+            }
+
+            if (type === 'series') {
+                const total = values.reduce((a, b) => a + b, 0);
+                showResult('res-result', `R Total (Serie): ${total.toFixed(2)} Ω`, 'Rt = R1 + R2 + ... + Rn');
+            } else {
+                const inverseSum = values.reduce((a, b) => a + (1 / b), 0);
+                const total = 1 / inverseSum;
+                showResult('res-result', `R Total (Paralelo): ${total.toFixed(2)} Ω`, '1/Rt = 1/R1 + 1/R2 + ... + 1/Rn');
+            }
+        }
     </script>
 </body>
 </html>
