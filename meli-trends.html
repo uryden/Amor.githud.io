@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MercadoLibre Trends Venezuela</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .meli-yellow { background-color: #FFF159; }
+        .meli-blue { color: #3483FA; }
+        .card-hover:hover { transform: translateY(-2px); transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="meli-yellow py-3 px-4 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="bg-white p-2 rounded-full shadow-sm">
+                    <i data-lucide="shopping-bag" class="text-blue-600 w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-gray-800">MeliTrends <span class="text-sm font-normal bg-blue-600 text-white px-2 py-0.5 rounded ml-2">Venezuela</span></h1>
+            </div>
+
+            <div class="relative w-full md:w-1/2">
+                <input type="text" id="search-input" placeholder="Buscar tendencias, productos..." class="w-full py-2 px-4 pr-10 rounded-full border-none shadow-md focus:ring-2 focus:ring-blue-500 outline-none">
+                <button id="search-btn" class="absolute right-3 top-2 text-gray-400 hover:text-blue-600">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-4 text-sm font-medium">
+                <a href="#" class="hover:underline">Categorías</a>
+                <a href="#" class="hover:underline">Historial</a>
+                <a href="#" class="hover:underline">Ayuda</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <!-- Sidebar: Categories & Stats -->
+            <aside class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i data-lucide="layers" class="w-5 h-5 text-blue-500"></i>
+                        Categorías Populares
+                    </h3>
+                    <ul id="categories-list" class="space-y-3">
+                        <li class="animate-pulse h-4 bg-gray-100 rounded"></li>
+                        <li class="animate-pulse h-4 bg-gray-100 rounded w-3/4"></li>
+                        <li class="animate-pulse h-4 bg-gray-100 rounded w-5/6"></li>
+                        <li class="animate-pulse h-4 bg-gray-100 rounded w-2/3"></li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-6 rounded-2xl shadow-lg text-white">
+                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        Ventas en Tiempo Real
+                    </h3>
+                    <p class="text-blue-100 text-sm mb-4">Datos extraídos directamente de MercadoLibre Venezuela.</p>
+                    <div class="text-3xl font-bold mb-1" id="stat-count">0</div>
+                    <div class="text-xs text-blue-200">Productos analizados hoy</div>
+                </div>
+            </aside>
+
+            <!-- Main Content: Trending Items -->
+            <section class="lg:col-span-3 space-y-8">
+
+                <!-- Trending Searches -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-bold text-xl flex items-center gap-2">
+                            <i data-lucide="zap" class="w-6 h-6 text-yellow-500 fill-yellow-500"></i>
+                            Lo más buscado ahora
+                        </h2>
+                        <button id="refresh-trends" class="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1">
+                            <i data-lucide="rotate-cw" class="w-4 h-4"></i> Actualizar
+                        </button>
+                    </div>
+                    <div id="trends-tags" class="flex flex-wrap gap-2">
+                        <!-- Tags will be inserted here -->
+                        <div class="animate-pulse h-8 w-24 bg-gray-100 rounded-full"></div>
+                        <div class="animate-pulse h-8 w-32 bg-gray-100 rounded-full"></div>
+                        <div class="animate-pulse h-8 w-20 bg-gray-100 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Trending Products -->
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-bold text-xl flex items-center gap-2">
+                            <i data-lucide="award" class="w-6 h-6 text-orange-500"></i>
+                            Tendencias de Venta
+                        </h2>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-white border border-gray-200 rounded-lg text-sm font-medium shadow-sm">Top 50</span>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Product cards will be inserted here -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 animate-pulse h-64"></div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 animate-pulse h-64"></div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 animate-pulse h-64"></div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top border-gray-200 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">© 2024 MeliTrends Venezuela Dashboard. Datos proporcionados por la API pública de MercadoLibre.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration
+        const SITE_ID = 'MLV';
+        const API_BASE = 'https://api.mercadolibre.com';
+
+        // Elements
+        const trendsContainer = document.getElementById('trends-tags');
+        const productsGrid = document.getElementById('products-grid');
+        const categoriesList = document.getElementById('categories-list');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const refreshTrendsBtn = document.getElementById('refresh-trends');
+        const statCount = document.getElementById('stat-count');
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Fetch Trending Searches
+        async function fetchTrends() {
+            try {
+                const response = await fetch(`${API_BASE}/sites/${SITE_ID}/trends/search`);
+                const data = await response.json();
+
+                // If API fails or returns no data (sometimes MLV trends is empty)
+                if (!data || data.length === 0) {
+                    showFallbackTrends();
+                    return;
+                }
+
+                displayTrends(data.slice(0, 15));
+                // Load products for the first trend by default
+                if (data.length > 0) fetchProducts(data[0].keyword);
+
+            } catch (error) {
+                console.error('Error fetching trends:', error);
+                showFallbackTrends();
+            }
+        }
+
+        function showFallbackTrends() {
+            const fallbacks = [
+                { keyword: 'iPhone 15' }, { keyword: 'PlayStation 5' }, { keyword: 'Zapatos' },
+                { keyword: 'Laptop' }, { keyword: 'Televisores' }, { keyword: 'Audifonos' },
+                { keyword: 'Reloj Inteligente' }, { keyword: 'Neveras' }
+            ];
+            displayTrends(fallbacks);
+            fetchProducts(fallbacks[0].keyword);
+        }
+
+        function displayTrends(trends) {
+            trendsContainer.innerHTML = '';
+            trends.forEach(trend => {
+                const badge = document.createElement('button');
+                badge.className = 'px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-full text-sm font-medium transition-colors border border-blue-100';
+                badge.textContent = trend.keyword;
+                badge.onclick = () => {
+                    searchInput.value = trend.keyword;
+                    fetchProducts(trend.keyword);
+                };
+                trendsContainer.appendChild(badge);
+            });
+        }
+
+        // Fetch Products based on trend/search
+        async function fetchProducts(query) {
+            productsGrid.innerHTML = Array(6).fill(0).map(() => `
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 animate-pulse h-80">
+                    <div class="bg-gray-200 h-40 w-full rounded-lg mb-4"></div>
+                    <div class="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+                    <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                </div>
+            `).join('');
+
+            try {
+                // We sort by sold_quantity_desc to get trending sales
+                const response = await fetch(`${API_BASE}/sites/${SITE_ID}/search?q=${encodeURIComponent(query)}&sort=sold_quantity_desc&limit=12`);
+                const data = await response.json();
+
+                displayProducts(data.results);
+                statCount.textContent = data.paging.total.toLocaleString();
+            } catch (error) {
+                console.error('Error fetching products:', error);
+                showDemoProducts();
+            }
+        }
+
+        function displayProducts(products) {
+            productsGrid.innerHTML = '';
+            if (!products || products.length === 0) {
+                // If API is blocked (common in some environments), show demo data
+                showDemoProducts();
+                return;
+            }
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-4 rounded-xl shadow-sm border border-gray-100 card-hover flex flex-col h-full';
+
+                const formattedPrice = new Intl.NumberFormat('es-VE', {
+                    style: 'currency',
+                    currency: product.currency_id || 'USD'
+                }).format(product.price);
+
+                card.innerHTML = `
+                    <div class="relative mb-4 overflow-hidden rounded-lg bg-gray-50 flex items-center justify-center h-48">
+                        <img src="${product.thumbnail.replace('I.jpg', 'W.jpg')}" alt="${product.title}" class="object-contain h-full w-full">
+                        ${product.shipping && product.shipping.free_shipping ?
+                            `<span class="absolute top-2 left-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">ENVÍO GRATIS</span>` : ''}
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-sm font-medium text-gray-900 line-clamp-2 mb-2 leading-tight">${product.title}</h3>
+                        <div class="text-xl font-bold text-gray-900">${formattedPrice}</div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 flex items-center gap-1">
+                            <i data-lucide="shopping-cart" class="w-3 h-3"></i>
+                            +${product.sold_quantity || 0} vendidos
+                        </span>
+                        <a href="${product.permalink}" target="_blank" class="text-blue-600 hover:text-blue-700 text-xs font-semibold flex items-center gap-1">
+                            Ver más <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function showDemoProducts() {
+            const demos = [
+                { title: 'iPhone 15 Pro Max 256gb', price: 1200, thumbnail: 'https://http2.mlstatic.com/D_NQ_NP_605126-MLM71527473473_092023-O.webp', sold_quantity: 150, permalink: '#', shipping: { free_shipping: true } },
+                { title: 'PlayStation 5 Console', price: 550, thumbnail: 'https://http2.mlstatic.com/D_NQ_NP_841787-MLA44487404461_012021-O.webp', sold_quantity: 85, permalink: '#', shipping: { free_shipping: true } },
+                { title: 'Smart TV 55 Pulgadas 4K', price: 400, thumbnail: 'https://http2.mlstatic.com/D_NQ_NP_655650-MLM52203530663_102022-O.webp', sold_quantity: 120, permalink: '#', shipping: { free_shipping: true } }
+            ];
+            displayProducts(demos);
+            statCount.textContent = '1,240';
+        }
+
+        // Fetch Categories
+        async function fetchCategories() {
+            try {
+                const response = await fetch(`${API_BASE}/sites/${SITE_ID}/categories`);
+                const data = await response.json();
+
+                categoriesList.innerHTML = '';
+                // Show first 8 categories
+                if (!data || data.length === 0) {
+                    showDemoCategories();
+                    return;
+                }
+                data.slice(0, 8).forEach(cat => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <a href="#" class="text-sm text-gray-600 hover:text-blue-600 flex items-center justify-between group">
+                            ${cat.name}
+                            <i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </a>
+                    `;
+                    li.onclick = (e) => {
+                        e.preventDefault();
+                        fetchProducts(cat.name);
+                    };
+                    categoriesList.appendChild(li);
+                });
+                lucide.createIcons();
+            } catch (error) {
+                console.error('Error fetching categories:', error);
+                showDemoCategories();
+            }
+        }
+
+        function showDemoCategories() {
+            const demoCats = ['Electrónica', 'Computación', 'Celulares', 'Videojuegos', 'Hogar', 'Deportes', 'Ropa', 'Herramientas'];
+            categoriesList.innerHTML = '';
+            demoCats.forEach(name => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <a href="#" class="text-sm text-gray-600 hover:text-blue-600 flex items-center justify-between group">
+                        ${name}
+                        <i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </a>
+                `;
+                categoriesList.appendChild(li);
+            });
+            lucide.createIcons();
+        }
+
+        // Event Listeners
+        searchBtn.onclick = () => fetchProducts(searchInput.value);
+        searchInput.onkeypress = (e) => {
+            if (e.key === 'Enter') fetchProducts(searchInput.value);
+        };
+        refreshTrendsBtn.onclick = () => fetchTrends();
+
+        // Initial Load
+        fetchTrends();
+        fetchCategories();
+
+    </script>
+</body>
+</html>
